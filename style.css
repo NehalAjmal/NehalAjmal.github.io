@@ -262,35 +262,26 @@ body {
 
 .portrait-frame {
     width: 100%;
-    max-width: 400px;
-    aspect-ratio: 3 / 4;
+    max-width: clamp(300px, 42svh, 336px);
     overflow: hidden;
     border-radius: 40px;
     border: 3px solid rgba(0, 242, 254, 0.3);
     box-shadow: 0 0 40px rgba(0, 242, 254, 0.15);
-    filter: brightness(1.1);
-    transition: all 0.5s ease;
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
     animation: floatImage 8s ease-in-out infinite;
     position: relative;
     z-index: 5;
 }
 
 .portrait-frame img {
-    /* The face is right of center in the full portrait. */
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 138%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 26%;
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .portrait-frame:hover {
-    filter: brightness(1.16);
     border-color: rgba(0, 242, 254, 0.8);
     box-shadow: 0 0 60px rgba(0, 242, 254, 0.4);
-    transform: translateY(-5px);
 }
 
 @keyframes floatImage {
@@ -634,7 +625,7 @@ footer {
         gap: 3rem;
     }
     .hero-buttons { justify-content: center; }
-    .hero-image { flex: none; width: 100%; max-width: clamp(200px, 36svh, 350px); }
+    .hero-image { flex: none; width: 100%; max-width: clamp(180px, 28svh, 300px); }
     .hero p { margin: 0 auto 3rem auto; }
     .about-grid { grid-template-columns: 1fr; }
     .skills-grid { grid-template-columns: 1fr; }
