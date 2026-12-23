@@ -260,24 +260,34 @@ body {
     max-width: 500px;
 }
 
-.hero-image img {
+.portrait-frame {
     width: 100%;
-    max-width: 400px; /* slightly narrower since it's taller */
-    aspect-ratio: 3/4; /* vertical portrait ratio */
-    object-fit: cover;
-    object-position: center top; /* keep head near the top */
-    border-radius: 40px; /* soft rounded rectangle instead of circle */
+    max-width: 400px;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 40px;
     border: 3px solid rgba(0, 242, 254, 0.3);
     box-shadow: 0 0 40px rgba(0, 242, 254, 0.15);
-    filter: contrast(1.05);
+    filter: brightness(1.1);
     transition: all 0.5s ease;
     animation: floatImage 8s ease-in-out infinite;
     position: relative;
     z-index: 5;
 }
 
-.hero-image img:hover {
-    filter: contrast(1.1) brightness(1.1);
+.portrait-frame img {
+    /* The face is right of center in the full portrait. */
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 138%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 26%;
+}
+
+.portrait-frame:hover {
+    filter: brightness(1.16);
     border-color: rgba(0, 242, 254, 0.8);
     box-shadow: 0 0 60px rgba(0, 242, 254, 0.4);
     transform: translateY(-5px);
@@ -611,6 +621,11 @@ footer {
 }
 
 /* Responsive Design */
+@media (max-width: 900px), (max-height: 710px) {
+    /* Leave room for the floating portrait below the fixed navigation. */
+    .hero { padding-top: 140px; }
+}
+
 @media (max-width: 900px) {
     .hero {
         flex-direction: column-reverse;
@@ -619,7 +634,7 @@ footer {
         gap: 3rem;
     }
     .hero-buttons { justify-content: center; }
-    .hero-image { max-width: 350px; }
+    .hero-image { flex: none; width: 100%; max-width: clamp(200px, 36svh, 350px); }
     .hero p { margin: 0 auto 3rem auto; }
     .about-grid { grid-template-columns: 1fr; }
     .skills-grid { grid-template-columns: 1fr; }
