@@ -1,75 +1,79 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Typing Effect for Hero Section
-    const textArray = ["AI Enthusiast", "Full-Stack Web Developer", "Problem Solver"];
-    const typingDelay = 100;
-    const erasingDelay = 50;
-    const newTextDelay = 2000; // Delay between current and next text
-    let textArrayIndex = 0;
-    let charIndex = 0;
-    
-    const typingTextElement = document.getElementById("typing-text");
-    
-    function type() {
-        if (charIndex < textArray[textArrayIndex].length) {
-            typingTextElement.textContent += textArray[textArrayIndex].charAt(charIndex);
-            charIndex++;
-            setTimeout(type, typingDelay);
-        } else {
-            setTimeout(erase, newTextDelay);
-        }
-    }
-    
-    function erase() {
-        if (charIndex > 0) {
-            typingTextElement.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
-            charIndex--;
-            setTimeout(erase, erasingDelay);
-        } else {
-            textArrayIndex++;
-            if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-            setTimeout(type, typingDelay + 1100);
-        }
-    }
-    
-    // Start typing effect
-    if(textArray.length) setTimeout(type, newTextDelay + 250);
+const nav = document.querySelector('.navbar');
+const toggle = nav.querySelector('.hamburger');
+const menu = nav.querySelector('.nav-links');
 
-    // 2. Scroll Reveal Animation (Intersection Observer)
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15 // Trigger when 15% of the element is visible
-    };
+function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('is-open', open);
+}
 
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+document.addEventListener('click', event => {
+    if (!nav.contains(event.target) || event.target.closest('a')) setMenu(false);
+});
+nav.addEventListener('focusout', event => {
+    if (!nav.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+        setMenu(false);
+        toggle.focus();
+    }
+});
+window.matchMedia('(max-width: 768px)').addEventListener('change', () => setMenu(false));
+
+// The tab counter is a small, local demo. It never touches the visitor's browser tabs.
+const examples = [
+    ['40 tabs', 'Stack Overflow', 'Why does my code only work on Tuesdays?'],
+    ['39 tabs', 'GitHub', 'Check if I fixed that bug or just renamed it.'],
+    ['38 tabs', 'YouTube', 'A five-minute tutorial. It’s been two hours.'],
+    ['37 tabs', 'New tab', 'Look up how to stop opening new tabs.'],
+    ['41 tabs', 'TabNote', 'I opened four more tabs researching that.']
+];
+let example = 0;
+document.getElementById('next-tab').addEventListener('click', () => {
+    example = (example + 1) % examples.length;
+    const [count, title, note] = examples[example];
+    document.getElementById('tab-count').textContent = count;
+    document.getElementById('tab-title').textContent = title;
+    document.querySelector('#tab-note span').textContent = note;
+});
+
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const typing = document.getElementById('typing-text');
+const roles = [typing.textContent, 'Applied AI Engineer', 'Product Builder', 'Tab Collector'];
+let timer;
+function rotateRole(index, deleting) {
+    const current = roles[index];
+    const length = typing.textContent.length + (deleting ? -1 : 1);
+    typing.textContent = current.slice(0, length);
+    if (length === 0) {
+        timer = setTimeout(rotateRole, 160, (index + 1) % roles.length, false);
+    } else if (length === current.length) {
+        timer = setTimeout(rotateRole, 2800, index, true);
+    } else {
+        timer = setTimeout(rotateRole, deleting ? 36 : 80, index, deleting);
+    }
+}
+
+function syncTyping() {
+    clearTimeout(timer);
+    typing.textContent = roles[0];
+    if (!motion.matches) timer = setTimeout(rotateRole, 3200, 0, true);
+}
+syncTyping();
+motion.addEventListener('change', syncTyping);
+
+// Reveal content progressively, with a visible fallback if scripting is unavailable.
+if ('IntersectionObserver' in window && !motion.matches) {
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                // Optional: Stop observing once it's visible if we only want it to animate once
-                // observer.unobserve(entry.target);
+                observer.unobserve(entry.target);
             }
-        });
-    }, observerOptions);
-
-    const fadeElements = document.querySelectorAll('.fade-in');
-    fadeElements.forEach(el => {
-        observer.observe(el);
-    });
-
-    // 3. Smooth Scrolling for Navigation Links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-});
+        }
+    }, { rootMargin: '0px 0px 80px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    document.documentElement.classList.add('reveal');
+}
