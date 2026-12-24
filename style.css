@@ -282,8 +282,8 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* Keep the full width and place the eyes just above center. */
-    object-position: center 28%;
+    /* Keep the full width and both thumbs in frame, trimming mostly sky. */
+    object-position: center 92%;
     border-radius: 27px;
 }
 
