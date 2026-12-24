@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=19">
+    <link rel="stylesheet" href="style.css?v=20">
 </head>
 
 <body>
@@ -133,29 +133,39 @@
             <h2 class="section-title fade-in">Things I’ve <span class="gradient-text">Built</span></h2>
             <div class="projects-container">
                 <article class="project-showcase glass-card fade-in" id="herbloom">
-                    <div class="project-art" aria-hidden="true">
-                        <svg viewBox="0 0 500 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="project-art" role="group" aria-label="HerBloom demo">
+                        <svg aria-hidden="true" viewBox="0 0 500 160" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <defs>
                                 <linearGradient id="petal" x1="0" y1="0" x2="0.8" y2="1">
-                                    <stop stop-color="#ffc0db"/><stop offset="1" stop-color="#c257ac" stop-opacity=".25"/>
+                                    <stop id="petal-light" stop-color="#ffc0db"/><stop offset="1" id="petal-shade" stop-color="#c257ac" stop-opacity=".25"/>
                                 </linearGradient>
                                 <ellipse id="leaf" cx="250" cy="49" rx="18" ry="30" fill="url(#petal)" stroke="#ffd7e9" stroke-opacity=".45"/>
                             </defs>
                             <circle cx="250" cy="80" r="70" stroke="#ffcde2" stroke-opacity=".5" stroke-width="3" stroke-dasharray="1 14.71" stroke-linecap="round"/>
                             <path d="M100 80 H159 M341 80 H400" stroke="#ffbdd9" stroke-opacity=".35"/>
                             <g fill="#ffdae9"><path id="spark" d="M89 71Q89 80 98 80Q89 80 89 89Q89 80 80 80Q89 80 89 71"/><use href="#spark" x="322"/></g>
-                            <use href="#leaf" transform="rotate(0 250 80)"/>
-                            <use href="#leaf" transform="rotate(36 250 80)"/>
-                            <use href="#leaf" transform="rotate(72 250 80)"/>
-                            <use href="#leaf" transform="rotate(108 250 80)"/>
-                            <use href="#leaf" transform="rotate(144 250 80)"/>
-                            <use href="#leaf" transform="rotate(180 250 80)"/>
-                            <use href="#leaf" transform="rotate(216 250 80)"/>
-                            <use href="#leaf" transform="rotate(252 250 80)"/>
-                            <use href="#leaf" transform="rotate(288 250 80)"/>
-                            <use href="#leaf" transform="rotate(324 250 80)"/>
-                            <circle cx="250" cy="80" r="13" fill="#ffddbd"/>
+                            <g id="petals">
+                                <use href="#leaf" transform="rotate(0 250 80)"/>
+                                <use href="#leaf" transform="rotate(36 250 80)"/>
+                                <use href="#leaf" transform="rotate(72 250 80)"/>
+                                <use href="#leaf" transform="rotate(108 250 80)"/>
+                                <use href="#leaf" transform="rotate(144 250 80)"/>
+                                <use href="#leaf" transform="rotate(180 250 80)"/>
+                                <use href="#leaf" transform="rotate(216 250 80)"/>
+                                <use href="#leaf" transform="rotate(252 250 80)"/>
+                                <use href="#leaf" transform="rotate(288 250 80)"/>
+                                <use href="#leaf" transform="rotate(324 250 80)"/>
+                            </g>
+                            <circle cx="250" cy="80" r="25" fill="#ffe0b7" stroke="#fff0da" stroke-width="2"/>
+                            <g stroke="#522c36" stroke-width="3" stroke-linecap="round">
+                                <path id="eyes" d="M241 76v2 M259 76v2"/>
+                                <path id="mouth" d="M242 84Q250 94 258 84"/>
+                            </g>
                         </svg>
+                        <div class="demo-controls" hidden>
+                            <output id="herbloom-status" for="next-mood">Mood · Happy</output>
+                            <button type="button" id="next-mood"><span>Change mood</span><i class="fas fa-face-smile" aria-hidden="true"></i></button>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">HerBloom</h3>
@@ -170,12 +180,12 @@
                 </article>
 
                 <article class="project-showcase glass-card fade-in" id="flow">
-                    <div class="project-art" aria-hidden="true">
-                        <svg viewBox="0 0 500 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="project-art" role="group" aria-label="FLOW demo">
+                        <svg aria-hidden="true" viewBox="0 0 500 160" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <defs>
                                 <linearGradient id="tide"><stop stop-color="#4ca2ff" stop-opacity="0"/><stop offset=".3" stop-color="#58d7ff"/><stop offset=".54" stop-color="#7bf5ff"/><stop offset=".7" stop-color="#af9bff"/><stop offset="1" stop-color="#9570ff" stop-opacity="0"/></linearGradient>
                             </defs>
-                            <g stroke="url(#tide)" stroke-width="1.6">
+                            <g id="signal" stroke="url(#tide)" stroke-width="1.6">
                                 <path d="M10 75 C106 128 127 -60 225 72 S350 -17 490 62"/>
                             <path d="M10 76 C106 122 127 -53 225 75 S350 -11 490 65"/>
                             <path d="M10 77 C106 116 127 -46 225 78 S350 -5 490 68"/>
@@ -194,6 +204,10 @@
                             <path d="M10 90 C106 38 127 45 225 117 S350 73 490 107"/>
                             </g>
                         </svg>
+                        <div class="demo-controls" hidden>
+                            <output id="flow-status" for="next-focus">In the zone</output>
+                            <button type="button" id="next-focus"><span>Switch focus</span><i class="fas fa-shuffle" aria-hidden="true"></i></button>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">FLOW</h3>
@@ -207,23 +221,33 @@
                 </article>
 
                 <article class="project-showcase glass-card fade-in" id="rail">
-                    <div class="project-art" aria-hidden="true">
-                        <svg viewBox="0 0 500 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="project-art" role="group" aria-label="Rail Sanchaalak demo">
+                        <svg aria-hidden="true" viewBox="0 0 500 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <g id="train">
+                                    <rect x="-35" y="-13" width="70" height="26" rx="13" fill="currentColor" stroke="#0d1726" stroke-width="3"/>
+                                    <path d="M-24 0h10 M-5 0h10 M14 0h10" stroke="#192235" stroke-width="7" stroke-linecap="round"/>
+                                </g>
+                            </defs>
                             <g stroke-linecap="round" stroke-width="6">
-                                <path stroke="#62e5be" d="M15 126H139Q154 126 165 115L245 35Q256 24 272 24H482"/>
-                                <path stroke="#ffbf6b" d="M15 38H106Q120 38 131 49L202 120Q212 130 226 130H483"/>
-                                <path stroke="#72abff" d="M15 80H307Q319 80 330 69L384 15"/>
+                                <path stroke="#68ebc2" d="M16 35H60 M440 35H484"/>
+                                <path stroke="#ffbe72" d="M16 125H60 M440 125H484"/>
+                                <path id="express-track" stroke="#68ebc2" d="M60 35H123C162 35 162 80 201 80H299C338 80 338 35 377 35H440"/>
+                                <path id="freight-track" stroke="#ffbe72" d="M60 125H123C162 125 162 80 201 80H299C338 80 338 125 377 125H440"/>
+                                <path stroke="#9dbdff" d="M201 80H299"/>
                             </g>
                             <g fill="#112032" stroke="#dfedf6" stroke-width="4">
-                                <circle cx="74" cy="38" r="6"/><circle cx="100" cy="80" r="6"/><circle cx="127" cy="126" r="6"/>
-                                <circle cx="162" cy="80" r="8"/><circle cx="200" cy="80" r="8"/><circle cx="300" cy="24" r="6"/>
-                                <circle cx="375" cy="24" r="8"/><circle cx="358" cy="130" r="6"/><circle cx="281" cy="80" r="6"/>
+                                <circle cx="123" cy="35" r="6"/><circle cx="123" cy="125" r="6"/>
+                                <circle cx="201" cy="80" r="8"/><circle cx="299" cy="80" r="8"/>
+                                <circle cx="377" cy="35" r="6"/><circle cx="377" cy="125" r="6"/>
                             </g>
-                            <g transform="translate(227 118)">
-                                <rect width="84" height="24" rx="12" fill="#ffcf8e" stroke="#0d1726" stroke-width="3"/>
-                                <path d="M12 12H24M35 12H49M60 12H72" stroke="#192235" stroke-width="7" stroke-linecap="round"/>
-                            </g>
+                            <use id="express" href="#train" color="#83fcd5" transform="translate(60 35)"/>
+                            <use id="freight" href="#train" color="#ffcf8e" transform="translate(60 125)"/>
                         </svg>
+                        <div class="demo-controls" hidden>
+                            <output id="rail-status" for="dispatch">2 trains waiting</output>
+                            <button type="button" id="dispatch"><span>Send express</span><i class="fas fa-train" aria-hidden="true"></i></button>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">Rail Sanchaalak</h3>
@@ -237,15 +261,19 @@
                 </article>
 
                 <article class="project-showcase glass-card fade-in" id="tabnote">
-                    <div class="project-art">
-                        <div class="tab-demo" role="group" aria-label="TabNote demo">
+                    <div class="project-art" role="group" aria-label="TabNote demo">
+                        <div class="tab-demo">
                             <div class="demo-bar">
-                                <span id="tab-count">40 tabs</span>
-                                <button type="button" id="next-tab" aria-label="Close this demo tab and see the next note" title="Close demo tab">
+                                <span class="window-dots" aria-hidden="true"></span>
+                                <span class="browser-tab">
                                     <span id="tab-title">Stack Overflow</span><i class="fas fa-xmark" aria-hidden="true"></i>
-                                </button>
+                                </span>
                             </div>
                             <p id="tab-note" aria-live="polite"><i class="fas fa-note-sticky" aria-hidden="true"></i><span>Why does my code only work on Tuesdays?</span></p>
+                        </div>
+                        <div class="demo-controls" hidden>
+                            <output id="tab-count" for="next-tab">40 tabs</output>
+                            <button type="button" id="next-tab"><span>Close tab</span><i class="fas fa-xmark" aria-hidden="true"></i></button>
                         </div>
                     </div>
                     <div class="project-info">
@@ -413,6 +441,6 @@
     <footer>
         <p>Still figuring things out. &copy; 2026 Nehal Ajmal.</p>
     </footer>
-    <script src="script.js?v=18"></script>
+    <script src="script.js?v=20"></script>
 </body>
 </html>

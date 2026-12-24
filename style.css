@@ -111,6 +111,9 @@ body {
     transform: translateY(0);
 }
 
+/* Fragment links need a stable scroll target while the card fades in. */
+.reveal .fade-in[id] { transform: none; }
+
 .delay-1 { transition-delay: 0.15s; }
 .delay-2 { transition-delay: 0.3s; }
 .delay-3 { transition-delay: 0.45s; }
@@ -266,30 +269,22 @@ body {
 .portrait-frame {
     width: 100%;
     max-width: clamp(300px, 42svh, 336px);
+    aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: 40px;
-    border: 3px solid rgba(0, 242, 254, 0.3);
-    box-shadow: 0 0 40px rgba(0, 242, 254, 0.15);
-    transition: border-color 0.5s ease, box-shadow 0.5s ease;
-    animation: floatImage 8s ease-in-out infinite;
-    position: relative;
-    z-index: 5;
+    border-radius: 30px;
+    border: 3px solid transparent;
+    background: linear-gradient(145deg, #62e0ed99, #acc5ff25 48%, #ea93bd73) border-box;
+    box-shadow: 0 16px 52px #0005, -16px -12px 64px #00f2fe0e, 18px 16px 64px #de5ca911;
 }
 
 .portrait-frame img {
     display: block;
     width: 100%;
-    height: auto;
-}
-
-.portrait-frame:hover {
-    border-color: rgba(0, 242, 254, 0.8);
-    box-shadow: 0 0 60px rgba(0, 242, 254, 0.4);
-}
-
-@keyframes floatImage {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+    height: 100%;
+    object-fit: cover;
+    /* Keep the full width and place the eyes just above center. */
+    object-position: center 28%;
+    border-radius: 27px;
 }
 
 .hero h1 {
@@ -477,17 +472,57 @@ a { color: inherit; text-decoration: none; }
     box-shadow: 0 8px 40px rgba(0, 242, 254, 0.08);
 }
 .project-art {
+    position: relative;
+    isolation: isolate;
     display: grid;
     place-items: center;
-    height: clamp(160px, 14vw, 210px);
-    background: radial-gradient(ellipse at center, var(--art-color), transparent 85%), #0a0e1d;
+    grid-template-rows: clamp(152px, 12vw, 192px) auto;
+    background: radial-gradient(ellipse at 50% 35%, var(--art-color), transparent 78%), #0a0e1d;
     border-bottom: 1px solid var(--card-border);
 }
-.project-art svg { display: block; width: 100%; max-width: 610px; height: 100%; }
-#herbloom { --art-color: #622947; }
-#flow { --art-color: #133764; }
-#rail { --art-color: #104044; }
-#tabnote { --art-color: #382262; }
+.project-art svg { display: block; width: 100%; max-width: 610px; height: 100%; padding: 0.4rem 0; }
+#herbloom { --art-color: #622947; --ink: #ffc0de; }
+#flow { --art-color: #133764; --ink: #8ce5ff; }
+#rail { --art-color: #104044; --ink: #8af4d3; }
+#tabnote { --art-color: #382262; --ink: #d7c0ff; }
+#petals { transform-origin: center; transition: transform 0.55s ease; }
+#petal-light, #petal-shade { transition: stop-color 0.35s ease; }
+#signal path { transition: d 0.45s ease; }
+.demo-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.25rem clamp(0.75rem, 2vw, 1.5rem) 0.9rem;
+    font-size: 0.93rem;
+    line-height: 1.3;
+}
+.demo-controls output { color: var(--ink); }
+.demo-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    white-space: nowrap;
+    color: var(--ink);
+    font-weight: 500;
+    background: #ffffff09;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    transition: color 0.2s, background 0.2s;
+}
+/* The preview and its label share one native button and one keyboard stop. */
+.demo-controls button::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.demo-controls button:is(:hover, :focus-visible):not([aria-disabled]) {
+    color: #0a0e1d;
+    background: var(--ink);
+    border-color: var(--ink);
+}
+.demo-controls button[aria-disabled] { cursor: wait; opacity: 0.7; }
+.demo-controls button i { font-size: 0.88em; }
 .project-info {
     flex: 1;
     display: flex;
@@ -520,10 +555,17 @@ a { color: inherit; text-decoration: none; }
     box-shadow: 0 12px 30px #06071a66;
     transform: rotate(-2deg);
 }
-.demo-bar, #tab-note, #next-tab { display: flex; align-items: center; gap: 0.75rem; }
+.demo-bar, #tab-note, .browser-tab { display: flex; align-items: center; gap: 0.75rem; }
 .demo-bar { padding: 0 1rem; background: #b795ff1a; border-radius: 14px 14px 0 0; }
-#tab-count { color: #d7c0ff; font-size: 0.85rem; white-space: nowrap; }
-#next-tab {
+.window-dots {
+    width: 8px;
+    height: 8px;
+    margin-inline: 13px;
+    border-radius: 50%;
+    background: #ffd984;
+    box-shadow: -13px 0 #ff96a6, 13px 0 #92e3c3;
+}
+.browser-tab {
     margin-top: 7px;
     flex: 1;
     padding: 0.55rem 0.8rem;
@@ -535,8 +577,8 @@ a { color: inherit; text-decoration: none; }
     font-size: 0.9rem;
     min-height: 44px;
 }
-#next-tab i { color: #d7c0ff; padding: 4px 6px; border-radius: 50%; }
-#next-tab:hover i, #next-tab:focus-visible i { background: #ffffff24; }
+.browser-tab i { color: #d7c0ff; padding: 4px 6px; border-radius: 50%; }
+#tabnote .project-art:hover .browser-tab i { background: #ffffff24; }
 #tab-note { padding: 0.65rem 1rem; min-height: 68px; font-size: 0.93rem; line-height: 1.4; color: #e8e3ff; }
 #tab-note i { color: #ffd984; }
 
@@ -725,7 +767,9 @@ footer {
     .hero-buttons .btn { font-size: 0.9rem; padding: 0.8rem; }
     .hero-badge { font-size: 0.83rem; }
     .demo-bar { padding: 0 0.6rem; gap: 0.4rem; }
-    #next-tab { padding: 0.4rem; font-size: 0.8rem; gap: 0.25rem; }
+    .browser-tab { padding: 0.4rem; font-size: 0.8rem; gap: 0.25rem; }
+    .demo-controls:not([hidden]) { font-size: 0.85rem; }
+    .demo-controls button { padding-inline: 0.7rem; gap: 0.35rem; }
     #tab-note { font-size: 0.86rem; padding: 0.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
