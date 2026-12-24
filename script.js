@@ -122,7 +122,7 @@ document.getElementById('next-tab').addEventListener('click', () => {
 document.querySelectorAll(".demo-controls").forEach(controls => { controls.hidden = false; });
 
 const typing = document.getElementById('typing-text');
-const roles = [typing.textContent, 'Applied AI Engineer', 'Product Builder', 'Tab Collector'];
+const roles = [typing.textContent, 'Applied AI Engineer', 'Product Builder'];
 let timer;
 function rotateRole(index, deleting) {
     const current = roles[index];
